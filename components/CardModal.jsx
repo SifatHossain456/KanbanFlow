@@ -45,13 +45,38 @@ export default function CardModal({ card, columnTitle, onSave, onDelete, onClose
   const doneCount = checklist.filter(i => i.done).length
   const checkPct  = checklist.length > 0 ? Math.round((doneCount / checklist.length) * 100) : 0
 
+  const modalRef = useRef(null)
+
+  useEffect(() => {
+    const modal = modalRef.current
+    if (!modal) return
+    const focusable = () => Array.from(modal.querySelectorAll(
+      'a[href],button:not([disabled]),textarea,input,select,[tabindex]:not([tabindex="-1"])'
+    ))
+    const trap = (e) => {
+      if (e.key !== 'Tab') return
+      const els = focusable()
+      if (!els.length) return
+      const first = els[0]
+      const last  = els[els.length - 1]
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus() }
+      } else {
+        if (document.activeElement === last)  { e.preventDefault(); first.focus() }
+      }
+    }
+    modal.addEventListener('keydown', trap)
+    return () => modal.removeEventListener('keydown', trap)
+  }, [])
+
   return (
     <div
       className="modal-backdrop"
       onClick={e => { if (e.target === e.currentTarget) handleSave() }}
       role="dialog"
-      aria-modal
+      aria-modal="true"
       aria-label="Edit card"
+      ref={modalRef}
     >
       <div className="modal" onClick={e => e.stopPropagation()}>
 

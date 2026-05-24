@@ -50,6 +50,7 @@ const Card = memo(function Card({ card, onClick, onDelete, dimmed }) {
       style={{ ...style, opacity: isDragging ? 0.4 : dimmed ? 0.2 : 1, pointerEvents: dimmed ? 'none' : undefined }}
       {...attributes}
       {...listeners}
+      role="listitem"
       className={`kanban-card${isDragging ? ' dragging' : ''}`}
       onClick={onClick}
       aria-label={card.title}
