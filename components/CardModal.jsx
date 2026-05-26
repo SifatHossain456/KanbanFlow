@@ -94,6 +94,7 @@ export default function CardModal({ card, columnTitle, onSave, onDelete, onClose
               value={title}
               onChange={e => setTitle(e.target.value)}
               placeholder="Card title…"
+              aria-label="Card title"
             />
           </div>
           <button className="btn-icon" onClick={handleSave} aria-label="Save and close">

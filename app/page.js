@@ -147,7 +147,7 @@ function ShortcutsOverlay({ onClose }) {
       <div className="shortcuts-panel anim-scale-in" onClick={e => e.stopPropagation()}>
         <div className="shortcuts-header">
           <h2>Keyboard shortcuts</h2>
-          <button className="btn-icon" onClick={onClose}>
+          <button className="btn-icon" onClick={onClose} aria-label="Close shortcuts">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
